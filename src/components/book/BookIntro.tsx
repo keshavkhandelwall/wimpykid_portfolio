@@ -79,13 +79,15 @@ export default function BookIntro() {
       navigate('/hello');
       return;
     }
-    requestAnimationFrame(() => requestAnimationFrame(() => {
+    // (a short timer rather than requestAnimationFrame, which can stall and
+    // let every stage land at once, skipping the animation)
+    later(() => {
       setMode('idle');
       setRot(0);
       setStage('opening');
-    }));
-    later(() => setStage('diving'), OPENING);
-    later(() => navigate('/hello', { state: { dived: true } }), OPENING + DIVING);
+    }, 40);
+    later(() => setStage('diving'), 40 + OPENING);
+    later(() => navigate('/hello', { state: { dived: true } }), 40 + OPENING + DIVING);
   };
 
   const close = () => {
@@ -160,7 +162,7 @@ export default function BookIntro() {
   };
 
   const transform = stage === 'diving'
-    ? 'translateX(0px) rotateX(0deg) rotateY(0deg) translateZ(var(--dive-z))'
+    ? 'translateX(var(--open-x)) rotateX(0deg) rotateY(0deg) translateZ(var(--dive-z))'
     : isOpen
       ? 'translateX(var(--open-x)) rotateX(10deg) rotateY(0deg)'
       : `translateX(0px) rotateX(${4 + tilt.x}deg) rotateY(${rot + tilt.y}deg)`;
