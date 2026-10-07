@@ -676,7 +676,7 @@
 .contents-secret:hover { text-decoration: underline; }
 .stage-contents .contents-secret { opacity: 0.75; }
 
-/* ---- OPENING: loading screen, then a dive into the page ---- */
+/* ---- OPENING: the cover swings open, then a dive into the page ---- */
 .intro-book.stage-diving {
   transition: transform 1.3s cubic-bezier(0.7, 0, 0.84, 0);
 }
@@ -710,89 +710,6 @@
 .dive-curtain.is-on {
   opacity: 1;
   transition-delay: 0.85s;
-}
-
-.diary-loader {
-  position: absolute;
-  inset: 0;
-  z-index: 30;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  padding: 16px;
-  background: #fbfaf6;
-  color: #111;
-  animation: loader-in 0.35s ease-out both;
-}
-
-.diary-loader.is-leaving {
-  animation: loader-out 0.5s ease-in forwards;
-}
-
-@keyframes loader-in { from { opacity: 0; } }
-@keyframes loader-out { to { opacity: 0; } }
-
-.loader-bar {
-  width: min(340px, 82vw);
-}
-
-.loader-bar svg {
-  display: block;
-  width: 100%;
-  overflow: visible;
-}
-
-.loader-outline {
-  fill: none;
-  stroke: #111;
-  stroke-width: 2.2;
-  stroke-linejoin: round;
-}
-
-/* the scribble draws itself in, like a marker going back and forth */
-.loader-scribble {
-  fill: none;
-  stroke: #111;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 1;
-  animation: scribble-in var(--fill) forwards;
-}
-
-.loader-scribble-1 { stroke-width: 2.4; }
-.loader-scribble-2 { stroke-width: 1.6; animation-delay: 0.15s; }
-
-/* stalls a little, like a real loading bar */
-@keyframes scribble-in {
-  0% { stroke-dashoffset: 1; animation-timing-function: ease-out; }
-  35% { stroke-dashoffset: 0.58; animation-timing-function: linear; }
-  50% { stroke-dashoffset: 0.53; animation-timing-function: ease-in-out; }
-  82% { stroke-dashoffset: 0.15; }
-  100% { stroke-dashoffset: 0; }
-}
-
-.loader-title {
-  font-family: 'Patrick Hand', cursive;
-  font-size: 20px;
-  letter-spacing: 4px;
-  line-height: 1;
-}
-
-.loader-dots span { animation: dot-blink 1.2s infinite; }
-.loader-dots span:nth-child(2) { animation-delay: 0.2s; }
-.loader-dots span:nth-child(3) { animation-delay: 0.4s; }
-
-@keyframes dot-blink { 0%, 20% { opacity: 0; } 40%, 100% { opacity: 1; } }
-
-.loader-shadow {
-  width: min(320px, 76vw);
-  height: 16px;
-  margin-top: 6px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.08) 45%, transparent 70%);
 }
 
 /* ---- CONTROLS ---- */
@@ -858,7 +775,6 @@
 @media (prefers-reduced-motion: reduce) {
   .intro-book,
   .intro-leaf,
-  .diary-loader,
   .contents-list li,
   .contents-secret {
     transition: none !important;

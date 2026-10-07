@@ -5,32 +5,14 @@ import { portfolio } from '../../data/portfolio';
 import { chapters } from '../../data/chapters';
 import './BookIntro.css';
 
-type Stage = 'closed' | 'loading' | 'opening' | 'diving' | 'acknowledgements' | 'contents';
+type Stage = 'closed' | 'opening' | 'diving' | 'acknowledgements' | 'contents';
 
 const FRONT = 24;
 
 // the open-the-book sequence, in ms
-const LOADING = 2400;
 const OPENING = 1100;
 const DIVING = 1300;
 
-// a marker scribble for the loading bar: tight zigzags leaning right,
-// with a little wobble so it reads as drawn by hand
-const scribble = (seed: number, step: number) => {
-  let r = seed;
-  const rand = () => ((r = (r * 9301 + 49297) % 233280) / 233280) - 0.5;
-  const top = 7;
-  const bottom = 29;
-  let x = 7;
-  let d = `M${x} ${bottom}`;
-  while (x < 284) {
-    d += ` L${(x + step * 0.9 + 5 + rand() * 2).toFixed(1)} ${(top + rand() * 3).toFixed(1)}`;
-    x += step;
-    d += ` L${(x + rand() * 2).toFixed(1)} ${(bottom + rand() * 3).toFixed(1)}`;
-  }
-  return d;
-};
-const scribbles = [scribble(7, 4.2), scribble(31, 5.6)];
 
 // fold any angle into (-180, 180]
 const normalize = (deg: number) => {
@@ -68,8 +50,8 @@ export default function BookIntro() {
   const drag = useRef<{ x: number; y: number; rot: number; moved: boolean } | null>(null);
   const navigate = useNavigate();
 
-  const isOpen = stage !== 'closed' && stage !== 'loading';
-  const isEntering = stage === 'loading' || stage === 'opening' || stage === 'diving';
+  const isOpen = stage !== 'closed';
+  const isEntering = stage === 'opening' || stage === 'diving';
   const isBack = !isOpen && showsBack(rot);
   // from behind, the inner pages would bleed through the back cover
   const hideInsides = !isOpen && (arriving || showsBack(rot + tilt.y));
@@ -82,7 +64,7 @@ export default function BookIntro() {
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  // loading screen, then the cover swings open, then we dive into the page
+  // the cover swings open, then we dive into the page
   const open = () => {
     if (stage !== 'closed') return;
     const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms));
@@ -92,19 +74,18 @@ export default function BookIntro() {
     setMode('instant');
     setTilt({ x: 0, y: 0 });
     setRot((r) => normalize(r));
-    setStage('loading');
 
     if (reduced) {
-      later(() => navigate('/hello'), LOADING);
+      navigate('/hello');
       return;
     }
-    later(() => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
       setMode('idle');
       setRot(0);
       setStage('opening');
-    }, LOADING);
-    later(() => setStage('diving'), LOADING + OPENING);
-    later(() => navigate('/hello', { state: { dived: true } }), LOADING + OPENING + DIVING);
+    }));
+    later(() => setStage('diving'), OPENING);
+    later(() => navigate('/hello', { state: { dived: true } }), OPENING + DIVING);
   };
 
   const close = () => {
@@ -336,22 +317,6 @@ export default function BookIntro() {
 
       <div className={`dive-curtain${stage === 'diving' ? ' is-on' : ''}`} aria-hidden="true" />
 
-      {(stage === 'loading' || stage === 'opening') && (
-        <div className={`diary-loader${stage === 'opening' ? ' is-leaving' : ''}`} role="status">
-          <div className="loader-bar" style={{ ['--fill' as string]: `${LOADING - 300}ms` }}>
-            <svg viewBox="0 0 300 36" aria-hidden="true">
-              {scribbles.map((d, i) => (
-                <path key={i} className={`loader-scribble loader-scribble-${i + 1}`} d={d} pathLength={1} />
-              ))}
-              <path className="loader-outline" d="M3.5 4.2 C80 2.6 200 3.4 296.8 2.4 L297.6 33.6 C190 34.4 90 33.2 2.6 34.6 Z" />
-            </svg>
-          </div>
-          <p className="loader-title">
-            LOADING<span className="loader-dots"><span>.</span><span>.</span><span>.</span></span>
-          </p>
-          <span className="loader-shadow" aria-hidden="true" />
-        </div>
-      )}
 
       <p className="intro-hint" aria-live="polite">{hint}</p>
       <div className="intro-actions">
