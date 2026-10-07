@@ -5,13 +5,31 @@ import { portfolio } from '../../data/portfolio';
 import { chapters } from '../../data/chapters';
 import './BookIntro.css';
 
-type Stage = 'closed' | 'opening' | 'diving' | 'acknowledgements' | 'contents';
+type Stage = 'closed' | 'loading' | 'acknowledgements' | 'contents';
 
 const FRONT = 24;
 
-// the open-the-book sequence, in ms
-const OPENING = 450;
-const DIVING = 1000;
+// opening the book: the cover turns, then the loading bar fills, in ms
+const BAR_START = 700;
+const BAR_FILL = 2000;
+
+// a marker scribble for the loading bar: tight zigzags leaning right,
+// with a little wobble so it reads as drawn by hand
+const scribble = (seed: number, step: number) => {
+  let r = seed;
+  const rand = () => ((r = (r * 9301 + 49297) % 233280) / 233280) - 0.5;
+  const top = 7;
+  const bottom = 29;
+  let x = 7;
+  let d = `M${x} ${bottom}`;
+  while (x < 284) {
+    d += ` L${(x + step * 0.9 + 5 + rand() * 2).toFixed(1)} ${(top + rand() * 3).toFixed(1)}`;
+    x += step;
+    d += ` L${(x + rand() * 2).toFixed(1)} ${(bottom + rand() * 3).toFixed(1)}`;
+  }
+  return d;
+};
+const scribbles = [scribble(7, 4.2), scribble(31, 5.6)];
 
 
 // fold any angle into (-180, 180]
@@ -51,7 +69,7 @@ export default function BookIntro() {
   const navigate = useNavigate();
 
   const isOpen = stage !== 'closed';
-  const isEntering = stage === 'opening' || stage === 'diving';
+  const isEntering = stage === 'loading';
   const isBack = !isOpen && showsBack(rot);
   // from behind, the inner pages would bleed through the back cover
   const hideInsides = !isOpen && (arriving || showsBack(rot + tilt.y));
@@ -64,30 +82,24 @@ export default function BookIntro() {
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  // the cover swings open, then we dive into the page
+  // the cover swings open onto a loading page, then on to the hero
   const open = () => {
     if (stage !== 'closed') return;
     const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms));
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // snap the angle back into one turn without animating
     setMode('instant');
     setTilt({ x: 0, y: 0 });
     setRot((r) => normalize(r));
 
-    if (reduced) {
-      navigate('/hello');
-      return;
-    }
     // (a short timer rather than requestAnimationFrame, which can stall and
     // let every stage land at once, skipping the animation)
     later(() => {
       setMode('idle');
       setRot(0);
-      setStage('opening');
+      setStage('loading');
     }, 40);
-    later(() => setStage('diving'), 40 + OPENING);
-    later(() => navigate('/hello', { state: { dived: true } }), 40 + OPENING + DIVING);
+    later(() => navigate('/hello', { state: { dived: true } }), 40 + BAR_START + BAR_FILL + 300);
   };
 
   const close = () => {
@@ -161,11 +173,9 @@ export default function BookIntro() {
     setTilt({ x: 0, y: 0 });
   };
 
-  const transform = stage === 'diving'
-    ? 'rotateZ(-40deg) translateX(var(--open-x)) rotateX(0deg) rotateY(0deg) translateZ(var(--dive-z))'
-    : isOpen
-      ? 'translateX(var(--open-x)) rotateX(10deg) rotateY(0deg)'
-      : `translateX(0px) rotateX(${4 + tilt.x}deg) rotateY(${rot + tilt.y}deg)`;
+  const transform = isOpen
+    ? 'translateX(var(--open-x)) rotateX(10deg) rotateY(0deg)'
+    : `translateX(0px) rotateX(${4 + tilt.x}deg) rotateY(${rot + tilt.y}deg)`;
 
   const hint = isOpen
     ? (stage === 'acknowledgements' ? 'click the page to turn it' : 'pick a chapter')
@@ -271,6 +281,22 @@ export default function BookIntro() {
             </div>
             <span className="turn-hint">turn the page →</span>
             <span className="page-number">1</span>
+            {stage === 'loading' && (
+              <div className="page-loader" role="status">
+                <div className="loader-bar" style={{ ['--fill' as string]: `${BAR_FILL}ms`, ['--start' as string]: `${BAR_START}ms` }}>
+                  <svg viewBox="0 0 300 36" aria-hidden="true">
+                    {scribbles.map((d, i) => (
+                      <path key={i} className={`loader-scribble loader-scribble-${i + 1}`} d={d} pathLength={1} />
+                    ))}
+                    <path className="loader-outline" d="M3.5 4.2 C80 2.6 200 3.4 296.8 2.4 L297.6 33.6 C190 34.4 90 33.2 2.6 34.6 Z" />
+                  </svg>
+                </div>
+                <p className="loader-title">
+                  LOADING<span className="loader-dots"><span>.</span><span>.</span><span>.</span></span>
+                </p>
+                <span className="loader-shadow" aria-hidden="true" />
+              </div>
+            )}
           </div>
           <div className="leaf-face leaf-back intro-page diary-page">
             <Heading month="OCTOBER" day="Tuesday" />
@@ -316,8 +342,6 @@ export default function BookIntro() {
           </div>
         </div>
       </div>
-
-      <div className={`dive-curtain${stage === 'diving' ? ' is-on' : ''}`} aria-hidden="true" />
 
 
       <p className="intro-hint" aria-live="polite">{hint}</p>
