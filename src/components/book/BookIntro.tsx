@@ -10,8 +10,8 @@ type Stage = 'closed' | 'opening' | 'diving' | 'acknowledgements' | 'contents';
 const FRONT = 24;
 
 // the open-the-book sequence, in ms
-const OPENING = 1100;
-const DIVING = 1300;
+const OPENING = 450;
+const DIVING = 1000;
 
 
 // fold any angle into (-180, 180]
@@ -162,7 +162,7 @@ export default function BookIntro() {
   };
 
   const transform = stage === 'diving'
-    ? 'translateX(var(--open-x)) rotateX(0deg) rotateY(0deg) translateZ(var(--dive-z))'
+    ? 'rotateZ(-40deg) translateX(var(--open-x)) rotateX(0deg) rotateY(0deg) translateZ(var(--dive-z))'
     : isOpen
       ? 'translateX(var(--open-x)) rotateX(10deg) rotateY(0deg)'
       : `translateX(0px) rotateX(${4 + tilt.x}deg) rotateY(${rot + tilt.y}deg)`;
