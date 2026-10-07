@@ -61,6 +61,7 @@ export default function BookIntro() {
     (state as { stage?: Stage } | null)?.stage === 'contents' ? 'contents' : 'closed',
   );
   const timers = useRef<number[]>([]);
+  const openedAt = useRef(0);
   const [rot, setRot] = useState(FRONT);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [mode, setMode] = useState<'idle' | 'tracking' | 'dragging' | 'instant'>('idle');
@@ -85,6 +86,7 @@ export default function BookIntro() {
   // the cover swings open onto a loading page, then on to the hero
   const open = () => {
     if (stage !== 'closed') return;
+    openedAt.current = performance.now();
     const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms));
 
     // snap the angle back into one turn without animating
@@ -103,6 +105,7 @@ export default function BookIntro() {
   };
 
   const close = () => {
+    setTilt({ x: 0, y: 0 });
     setStage('closed');
     setRot(FRONT);
   };
@@ -167,6 +170,15 @@ export default function BookIntro() {
     }
   };
 
+  // once the book has finished opening, it keeps leaning towards the pointer
+  const onSceneMove = (e: ReactPointerEvent<HTMLElement>) => {
+    if (!isOpen || performance.now() - openedAt.current < 1200) return;
+    const nx = e.clientX / window.innerWidth - 0.5;
+    const ny = e.clientY / window.innerHeight - 0.5;
+    if (mode !== 'tracking') setMode('tracking');
+    setTilt({ x: clamp(-ny * 14, 7), y: clamp(nx * 18, 9) });
+  };
+
   const onPointerLeave = () => {
     if (drag.current) return;
     setMode('idle');
@@ -174,7 +186,7 @@ export default function BookIntro() {
   };
 
   const transform = isOpen
-    ? 'translateX(var(--open-x)) rotateX(10deg) rotateY(0deg)'
+    ? `translateX(var(--open-x)) rotateX(${24 + tilt.x}deg) rotateY(${tilt.y}deg)`
     : `translateX(0px) rotateX(${4 + tilt.x}deg) rotateY(${rot + tilt.y}deg)`;
 
   const hint = isOpen
@@ -184,7 +196,7 @@ export default function BookIntro() {
       : 'drag to spin it · click the cover to open';
 
   return (
-    <main className={`book-intro${isEntering ? ' is-entering' : ''}`}>
+    <main className={`book-intro${isEntering ? ' is-entering' : ''}`} onPointerMove={onSceneMove}>
       <div className="book-floor-shadow" aria-hidden="true" />
       <div
         className={`intro-book stage-${stage} mode-${mode}${isBack ? ' shows-back' : ''}${hideInsides ? ' hide-insides' : ''}`}
@@ -228,6 +240,9 @@ export default function BookIntro() {
             </div>
           </div>
         </div>
+
+        {/* inside of the back board, showing around the pages once open */}
+        <div className="book-back-inside" aria-hidden="true" />
 
         {/* paper edges */}
         <div className="book-edge book-edge-right" aria-hidden="true" />

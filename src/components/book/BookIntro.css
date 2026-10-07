@@ -329,6 +329,26 @@
   transform: translateZ(calc(var(--d) / 2 - 3px));
 }
 
+/* the pages sit a little inside the boards, so the leather shows round them */
+.intro-book .intro-page-contents,
+.intro-book .intro-leaf-ack {
+  inset: 8px 10px 8px 0;
+}
+
+.book-back-inside {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(calc(var(--d) / -2 + 1px));
+  border-radius: 3px 10px 10px 3px;
+  background: var(--leather);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 12px 0 18px -10px rgba(0, 0, 0, 0.8);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
 .diary-month {
   height: 48px;
   line-height: 56px;
@@ -570,6 +590,13 @@
   justify-content: center;
   text-align: center;
   background: var(--paper) !important;
+  /* endpaper glued inside the leather board, darker toward the spine */
+  border-radius: 10px 3px 3px 10px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+    inset 0 0 0 9px #1b1b1b,
+    inset 0 0 0 10px rgba(255, 255, 255, 0.1),
+    inset -18px 0 22px -12px rgba(0, 0, 0, 0.45);
 }
 
 .inside-property { font-size: 15px; opacity: 0.7; }
@@ -689,7 +716,6 @@
   transition: opacity 0.4s ease;
 }
 
-.is-entering .book-floor-shadow,
 .is-entering .intro-hint,
 .is-entering .intro-actions,
 .is-entering .intro-skip {
