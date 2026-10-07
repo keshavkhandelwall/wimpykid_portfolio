@@ -14,12 +14,23 @@ const LOADING = 2400;
 const OPENING = 1100;
 const DIVING = 1300;
 
-const loadingLines = [
-  'sharpening my pencil...',
-  'hiding this diary from my brother...',
-  'finding a page without chai stains...',
-  'okay okay, opening it!',
-];
+// a marker scribble for the loading bar: tight zigzags leaning right,
+// with a little wobble so it reads as drawn by hand
+const scribble = (seed: number, step: number) => {
+  let r = seed;
+  const rand = () => ((r = (r * 9301 + 49297) % 233280) / 233280) - 0.5;
+  const top = 7;
+  const bottom = 29;
+  let x = 7;
+  let d = `M${x} ${bottom}`;
+  while (x < 284) {
+    d += ` L${(x + step * 0.9 + 5 + rand() * 2).toFixed(1)} ${(top + rand() * 3).toFixed(1)}`;
+    x += step;
+    d += ` L${(x + rand() * 2).toFixed(1)} ${(bottom + rand() * 3).toFixed(1)}`;
+  }
+  return d;
+};
+const scribbles = [scribble(7, 4.2), scribble(31, 5.6)];
 
 // fold any angle into (-180, 180]
 const normalize = (deg: number) => {
@@ -49,7 +60,6 @@ export default function BookIntro() {
   const [stage, setStage] = useState<Stage>(
     (state as { stage?: Stage } | null)?.stage === 'contents' ? 'contents' : 'closed',
   );
-  const [line, setLine] = useState(0);
   const timers = useRef<number[]>([]);
   const [rot, setRot] = useState(FRONT);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -82,9 +92,7 @@ export default function BookIntro() {
     setMode('instant');
     setTilt({ x: 0, y: 0 });
     setRot((r) => normalize(r));
-    setLine(0);
     setStage('loading');
-    loadingLines.slice(1).forEach((_, i) => later(() => setLine(i + 1), ((i + 1) * LOADING) / loadingLines.length));
 
     if (reduced) {
       later(() => navigate('/hello'), LOADING);
@@ -330,16 +338,18 @@ export default function BookIntro() {
 
       {(stage === 'loading' || stage === 'opening') && (
         <div className={`diary-loader${stage === 'opening' ? ' is-leaving' : ''}`} role="status">
-          <div className="loader-sheet">
-            <img className="loader-kid" src="/keshav-ink.png" alt="" />
-            <p className="loader-title">
-              LOADING<span className="loader-dots"><span>.</span><span>.</span><span>.</span></span>
-            </p>
-            <div className="loader-bar" aria-hidden="true">
-              <span style={{ animationDuration: `${LOADING - 200}ms` }} />
-            </div>
-            <p className="loader-line" key={line}>{loadingLines[line]}</p>
+          <div className="loader-bar" style={{ ['--fill' as string]: `${LOADING - 300}ms` }}>
+            <svg viewBox="0 0 300 36" aria-hidden="true">
+              {scribbles.map((d, i) => (
+                <path key={i} className={`loader-scribble loader-scribble-${i + 1}`} d={d} pathLength={1} />
+              ))}
+              <path className="loader-outline" d="M3.5 4.2 C80 2.6 200 3.4 296.8 2.4 L297.6 33.6 C190 34.4 90 33.2 2.6 34.6 Z" />
+            </svg>
           </div>
+          <p className="loader-title">
+            LOADING<span className="loader-dots"><span>.</span><span>.</span><span>.</span></span>
+          </p>
+          <span className="loader-shadow" aria-hidden="true" />
         </div>
       )}
 
