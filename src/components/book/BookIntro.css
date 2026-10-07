@@ -374,6 +374,19 @@
 .stage-contents .intro-leaf-cover { transform: translateZ(calc(var(--d) / 2 - 4px)) rotateY(-180deg); }
 .stage-contents .intro-leaf-ack { transform: translateZ(calc(var(--d) / 2 - 2px)) rotateY(-180deg); }
 
+/* hidden while the closed book shows its back; shown again only once
+   the cover has swung round in front of them */
+.intro-page-contents,
+.intro-leaf-cover .leaf-back { transition: visibility 0s 0.6s; }
+.intro-leaf-ack { transition: transform var(--turn), visibility 0s 0.6s; }
+
+.hide-insides .intro-page-contents,
+.hide-insides .intro-leaf-ack,
+.hide-insides .intro-leaf-cover .leaf-back {
+  visibility: hidden;
+  transition-delay: 0s;
+}
+
 .leaf-face {
   position: absolute;
   inset: 0;

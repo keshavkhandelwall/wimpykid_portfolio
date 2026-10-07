@@ -37,11 +37,20 @@ export default function BookIntro() {
   const [rot, setRot] = useState(FRONT);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [mode, setMode] = useState<'idle' | 'tracking' | 'dragging' | 'instant'>('idle');
+  const [arriving, setArriving] = useState(true);
   const drag = useRef<{ x: number; y: number; rot: number; moved: boolean } | null>(null);
   const navigate = useNavigate();
 
   const isOpen = stage !== 'closed';
   const isBack = !isOpen && showsBack(rot);
+  // from behind, the inner pages would bleed through the back cover
+  const hideInsides = !isOpen && (arriving || showsBack(rot + tilt.y));
+
+  // the arrival spin starts on the back
+  useEffect(() => {
+    const t = setTimeout(() => setArriving(false), 2600);
+    return () => clearTimeout(t);
+  }, []);
 
   const open = () => {
     // snap the angle back into one turn without animating, then open
@@ -139,7 +148,7 @@ export default function BookIntro() {
     <main className="book-intro">
       <div className="book-floor-shadow" aria-hidden="true" />
       <div
-        className={`intro-book stage-${stage} mode-${mode}${isBack ? ' shows-back' : ''}`}
+        className={`intro-book stage-${stage} mode-${mode}${isBack ? ' shows-back' : ''}${hideInsides ? ' hide-insides' : ''}`}
         style={{ transform }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
