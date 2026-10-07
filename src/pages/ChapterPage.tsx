@@ -6,7 +6,8 @@ import Footer from '../components/Footer';
 import { chapters } from '../data/chapters';
 
 export default function ChapterPage({ children }: { children: ReactNode }) {
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
+  const dived = (state as { dived?: boolean } | null)?.dived;
   const index = chapters.findIndex((chapter) => chapter.path === pathname);
   const prev = chapters[index - 1];
   const next = chapters[index + 1];
@@ -18,10 +19,10 @@ export default function ChapterPage({ children }: { children: ReactNode }) {
   return (
     <>
       <Navbar />
-      <main>{children}</main>
+      <main className={dived ? 'dived-in' : undefined}>{children}</main>
       <div className="chapter-nav" role="navigation" aria-label="Chapters">
         {prev ? <Link to={prev.path}>← {prev.title}</Link> : <Link to="/">← back to the cover</Link>}
-        <Link to="/" className="chapter-nav-contents">📓 contents</Link>
+        <Link to="/" state={{ stage: 'contents' }} className="chapter-nav-contents">📓 contents</Link>
         {next ? <Link to={next.path}>{next.title} →</Link> : <span />}
       </div>
       <Footer />

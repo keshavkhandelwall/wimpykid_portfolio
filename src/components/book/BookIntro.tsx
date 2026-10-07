@@ -1,13 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { portfolio } from '../../data/portfolio';
 import { chapters } from '../../data/chapters';
 import './BookIntro.css';
 
-type Stage = 'closed' | 'acknowledgements' | 'contents';
+type Stage = 'closed' | 'loading' | 'opening' | 'diving' | 'acknowledgements' | 'contents';
 
 const FRONT = 24;
+
+// the open-the-book sequence, in ms
+const LOADING = 2400;
+const OPENING = 1100;
+const DIVING = 1300;
+
+const loadingLines = [
+  'sharpening my pencil...',
+  'hiding this diary from my brother...',
+  'finding a page without chai stains...',
+  'okay okay, opening it!',
+];
 
 // fold any angle into (-180, 180]
 const normalize = (deg: number) => {
@@ -33,7 +45,12 @@ function Heading({ month, day }: { month: string; day: string }) {
 }
 
 export default function BookIntro() {
-  const [stage, setStage] = useState<Stage>('closed');
+  const { state } = useLocation();
+  const [stage, setStage] = useState<Stage>(
+    (state as { stage?: Stage } | null)?.stage === 'contents' ? 'contents' : 'closed',
+  );
+  const [line, setLine] = useState(0);
+  const timers = useRef<number[]>([]);
   const [rot, setRot] = useState(FRONT);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [mode, setMode] = useState<'idle' | 'tracking' | 'dragging' | 'instant'>('idle');
@@ -41,7 +58,8 @@ export default function BookIntro() {
   const drag = useRef<{ x: number; y: number; rot: number; moved: boolean } | null>(null);
   const navigate = useNavigate();
 
-  const isOpen = stage !== 'closed';
+  const isOpen = stage !== 'closed' && stage !== 'loading';
+  const isEntering = stage === 'loading' || stage === 'opening' || stage === 'diving';
   const isBack = !isOpen && showsBack(rot);
   // from behind, the inner pages would bleed through the back cover
   const hideInsides = !isOpen && (arriving || showsBack(rot + tilt.y));
@@ -52,16 +70,33 @@ export default function BookIntro() {
     return () => clearTimeout(t);
   }, []);
 
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  // loading screen, then the cover swings open, then we dive into the page
   const open = () => {
-    // snap the angle back into one turn without animating, then open
+    if (stage !== 'closed') return;
+    const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms));
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // snap the angle back into one turn without animating
     setMode('instant');
     setTilt({ x: 0, y: 0 });
     setRot((r) => normalize(r));
-    requestAnimationFrame(() => requestAnimationFrame(() => {
+    setLine(0);
+    setStage('loading');
+    loadingLines.slice(1).forEach((_, i) => later(() => setLine(i + 1), ((i + 1) * LOADING) / loadingLines.length));
+
+    if (reduced) {
+      later(() => navigate('/hello'), LOADING);
+      return;
+    }
+    later(() => {
       setMode('idle');
       setRot(0);
-      setStage('acknowledgements');
-    }));
+      setStage('opening');
+    }, LOADING);
+    later(() => setStage('diving'), LOADING + OPENING);
+    later(() => navigate('/hello', { state: { dived: true } }), LOADING + OPENING + DIVING);
   };
 
   const close = () => {
@@ -74,6 +109,7 @@ export default function BookIntro() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (isEntering) return;
       if (e.key === 'ArrowRight' || e.key === 'Enter') {
         if (stage === 'closed') open();
         else if (stage === 'acknowledgements') setStage('contents');
@@ -87,13 +123,13 @@ export default function BookIntro() {
   });
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (isOpen || (e.target as HTMLElement).closest('a, button')) return;
+    if (stage !== 'closed' || (e.target as HTMLElement).closest('a, button')) return;
     drag.current = { x: e.clientX, y: e.clientY, rot, moved: false };
     e.currentTarget.setPointerCapture(e.pointerId);
   };
 
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (isOpen) return;
+    if (stage !== 'closed') return;
     const d = drag.current;
     if (d) {
       const dx = e.clientX - d.x;
@@ -134,9 +170,11 @@ export default function BookIntro() {
     setTilt({ x: 0, y: 0 });
   };
 
-  const transform = isOpen
-    ? 'translateX(var(--open-x)) rotateX(10deg) rotateY(0deg)'
-    : `translateX(0px) rotateX(${4 + tilt.x}deg) rotateY(${rot + tilt.y}deg)`;
+  const transform = stage === 'diving'
+    ? 'translateX(0px) rotateX(0deg) rotateY(0deg) translateZ(var(--dive-z))'
+    : isOpen
+      ? 'translateX(var(--open-x)) rotateX(10deg) rotateY(0deg)'
+      : `translateX(0px) rotateX(${4 + tilt.x}deg) rotateY(${rot + tilt.y}deg)`;
 
   const hint = isOpen
     ? (stage === 'acknowledgements' ? 'click the page to turn it' : 'pick a chapter')
@@ -145,7 +183,7 @@ export default function BookIntro() {
       : 'drag to spin it · click the cover to open';
 
   return (
-    <main className="book-intro">
+    <main className={`book-intro${isEntering ? ' is-entering' : ''}`}>
       <div className="book-floor-shadow" aria-hidden="true" />
       <div
         className={`intro-book stage-${stage} mode-${mode}${isBack ? ' shows-back' : ''}${hideInsides ? ' hide-insides' : ''}`}
@@ -288,6 +326,23 @@ export default function BookIntro() {
         </div>
       </div>
 
+      <div className={`dive-curtain${stage === 'diving' ? ' is-on' : ''}`} aria-hidden="true" />
+
+      {(stage === 'loading' || stage === 'opening') && (
+        <div className={`diary-loader${stage === 'opening' ? ' is-leaving' : ''}`} role="status">
+          <div className="loader-sheet">
+            <img className="loader-kid" src="/keshav-ink.png" alt="" />
+            <p className="loader-title">
+              LOADING<span className="loader-dots"><span>.</span><span>.</span><span>.</span></span>
+            </p>
+            <div className="loader-bar" aria-hidden="true">
+              <span style={{ animationDuration: `${LOADING - 200}ms` }} />
+            </div>
+            <p className="loader-line" key={line}>{loadingLines[line]}</p>
+          </div>
+        </div>
+      )}
+
       <p className="intro-hint" aria-live="polite">{hint}</p>
       <div className="intro-actions">
         {!isOpen && (
@@ -295,7 +350,7 @@ export default function BookIntro() {
             {isBack ? '↺ flip to the front' : '↻ flip it over'}
           </button>
         )}
-        {isOpen && (
+        {isOpen && !isEntering && (
           <button type="button" onClick={close}>✕ close the book</button>
         )}
       </div>
