@@ -8,7 +8,7 @@ export default function About() {
       <PencilScribble />
       <h2 className="entry-title">About Me</h2>
 
-      <DiaryClip variant="margin" src="/clips/drawn-in.mp4" label="A pencil draws Keshav onto the page" />
+      <DiaryClip variant="margin" zoom={1.1} src="/clips/head-scratch.mp4" label="Keshav scratches his head and grins" />
 
       {portfolio.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
 
