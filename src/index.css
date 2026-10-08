@@ -356,9 +356,12 @@ body {
 }
 
 /* ---- DOODLE CLIPS (made in Canva) ---- */
-/* the clips are drawn on white, so in light mode multiply melts the white into
-   the paper; in dark mode they sit on a taped-in paper card instead */
-.diary-clip { margin: 0; }
+/* the clip's white background is cut out frame by frame onto the canvas
+   (see DiaryClip), so he sits straight on the paper in both themes */
+.diary-clip {
+  position: relative;
+  margin: 0;
+}
 
 .diary-clip-play {
   display: block;
@@ -370,50 +373,38 @@ body {
   cursor: pointer;
 }
 
-.diary-clip video {
+.diary-clip canvas {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  mix-blend-mode: multiply;
+}
+
+/* the source video only feeds the canvas */
+.diary-clip video {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* on dark paper his black ink lines need a faint chalky edge to stay visible */
+:root[data-theme='dark'] .diary-clip canvas {
+  filter: drop-shadow(0 0 1px rgba(236, 231, 220, 0.75)) drop-shadow(0 0 5px rgba(236, 231, 220, 0.15));
 }
 
 /* beside the text, a whole number of rules tall so the lines stay aligned */
 .diary-clip-margin {
-  position: relative;
   float: right;
   clear: right;
   width: calc(var(--line) * 6);
   height: calc(var(--line) * 6);
   margin: 0 0 0 16px;
-  overflow: hidden;
 }
 
 /* the doodle fills only the middle of these square clips, so zoom in a little */
-.diary-clip-margin video { transform: scale(1.45); }
-
-:root[data-theme='dark'] .diary-clip video { mix-blend-mode: normal; }
-:root[data-theme='dark'] .diary-clip-panel { background: #fff; }
-
-:root[data-theme='dark'] .diary-clip-margin {
-  background: #fff;
-  border-radius: 4px;
-  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.8);
-  transform: rotate(1.5deg);
-}
-
-:root[data-theme='dark'] .diary-clip-margin::before {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  top: -8px;
-  left: 50%;
-  width: 56px;
-  height: 18px;
-  background: rgba(225, 220, 200, 0.55);
-  transform: translateX(-50%) rotate(-3deg);
-  pointer-events: none;
-}
+.diary-clip-margin canvas { transform: scale(1.45); }
 
 @media (max-width: 760px) {
   .diary-clip-margin {
