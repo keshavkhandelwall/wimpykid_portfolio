@@ -1,32 +1,26 @@
-import Reveal from './Reveal';
 import { projects } from '../data/portfolio';
 
 export default function Projects() {
-
   return (
-    <section id="projects">
-      <Reveal className="section-title">
-        <svg viewBox="0 0 48 48" fill="none">
-          <rect x="6" y="10" width="36" height="28" rx="3" stroke="white" strokeWidth={2.5} />
-          <path d="M16 22 L22 28 L32 18" stroke="white" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        Projects
-      </Reveal>
-      <div className="section-line"></div>
-      <div className="projects-grid">
-        {projects.map((proj, i) => (
-          <Reveal key={proj.num} className="project-card" delay={i * 80}>
-            <div className="project-num">{proj.num}</div>
-            <h3>{proj.title}</h3>
-            <p>{proj.description}</p>
-            <div>
-              {proj.tags.map(tag => (
-                <span key={tag} className="tag">{tag}</span>
-              ))}
-            </div>
-          </Reveal>
+    <>
+      <h1 className="entry-title">Stuff I Built</h1>
+
+      <p>Here&apos;s some stuff I actually built. And finished. Mostly.</p>
+
+      <ol className="project-list">
+        {projects.map((project, i) => (
+          <li key={project.num}>
+            <h2 className="project-title">
+              <span className="project-num" aria-hidden="true">{i + 1}</span>
+              {project.title}
+            </h2>
+            <p>{project.description}</p>
+            <p className="project-tags">
+              {project.tags.map((tag) => <span key={tag}>#{tag}</span>)}
+            </p>
+          </li>
         ))}
-      </div>
-    </section>
+      </ol>
+    </>
   );
 }

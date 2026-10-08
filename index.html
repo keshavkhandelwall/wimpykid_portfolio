@@ -5,6 +5,17 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Keshav's Diary · Portfolio</title>
+    <script>
+      // pick the diary's light or dark mode before anything paints
+      (function () {
+        var theme;
+        try { theme = localStorage.getItem('diary-theme'); } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Chewy&family=Gochi+Hand&family=Patrick+Hand&family=Permanent+Marker&display=swap" rel="stylesheet">
   </head>
   <body>

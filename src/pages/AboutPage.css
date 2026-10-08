@@ -993,3 +993,11 @@
   border-bottom: 1px dashed rgba(255,255,255,0.4);
 }
 
+
+/* kept from the old global stylesheet, which this page was laid out against */
+.about-page-container section {
+  padding: 100px 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+}
