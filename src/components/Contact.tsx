@@ -1,7 +1,5 @@
-import { useEffect, useRef } from 'react';
 import { portfolio } from '../data/portfolio';
-import { KESHAV_EVENT } from './KeshavDoodle';
-import ComicPanel from './ComicPanel';
+import DiaryClip from './DiaryClip';
 import { Envelope } from './doodles/Doodles';
 
 const links = [
@@ -47,19 +45,6 @@ const links = [
 ];
 
 export default function Contact() {
-  const list = useRef<HTMLUListElement>(null);
-
-  // he waves whenever the contact details come into view
-  useEffect(() => {
-    const el = list.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) window.dispatchEvent(new CustomEvent(KESHAV_EVENT, { detail: 'wave' }));
-    }, { threshold: 0.6 });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <>
       <Envelope />
@@ -67,9 +52,9 @@ export default function Contact() {
 
       <p>Got a cool project? A question? Just want to chat? I don&apos;t bite. Mostly.</p>
 
-      <ComicPanel greeting="Write to me! I actually read my email." flip />
+      <DiaryClip src="/clips/paper-plane.mp4" label="Keshav folds a paper plane and flies off on it" />
 
-      <ul ref={list} className="contact-list">
+      <ul className="contact-list">
         {links.map(({ label, value, href, icon }) => (
           <li key={label}>
             <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

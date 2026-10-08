@@ -1,11 +1,14 @@
 import { portfolio } from '../data/portfolio';
 import { PencilScribble } from './doodles/Doodles';
+import DiaryClip from './DiaryClip';
 
 export default function About() {
   return (
     <>
       <PencilScribble />
       <h2 className="entry-title">About Me</h2>
+
+      <DiaryClip variant="margin" src="/clips/drawn-in.mp4" label="A pencil draws Keshav onto the page" />
 
       {portfolio.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
 

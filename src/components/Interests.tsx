@@ -13,6 +13,7 @@ import {
   CatsIcon,
 } from './DoodleIcons';
 import { ChaiCup } from './doodles/Doodles';
+import DiaryClip from './DiaryClip';
 
 const interests = [
   { label: 'Coffee', Icon: CoffeeIcon },
@@ -34,6 +35,8 @@ export default function Interests() {
     <>
       <ChaiCup />
       <h2 className="entry-title">When I&apos;m Not Coding</h2>
+
+      <DiaryClip variant="margin" src="/clips/chilling.mp4" label="Keshav flops down for a rest" />
 
       <p>Believe it or not, I do stuff that isn&apos;t code. When I&apos;m not at my desk, you&apos;ll probably find me doing one of these:</p>
 

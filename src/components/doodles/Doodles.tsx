@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import InkDoodle from './InkDoodle';
-import { KESHAV_EVENT } from '../KeshavDoodle';
 
 /* Hand-drawn ink doodles for the diary page. They all draw in `currentColor`,
    so they follow the light/dark ink, and draw themselves in when seen. */
@@ -163,7 +162,6 @@ export function BugHunt() {
           style={{ ['--i' as string]: i }}
           onClick={() => {
             setSquashed((s) => s.map((v, j) => (j === i ? true : v)));
-            window.dispatchEvent(new CustomEvent(KESHAV_EVENT, { detail: 'shocked' }));
           }}
           disabled={dead}
           aria-label="Squash this bug"
