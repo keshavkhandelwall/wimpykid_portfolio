@@ -1202,3 +1202,67 @@ nav ul a.active::after {
 @media (prefers-reduced-motion: reduce) {
   .dived-in { animation: none; }
 }
+
+/* ---- HERO AS A GIANT DIARY PAGE ---- */
+#hero {
+  --ink: #1d1d1d;
+  --rule: rgba(70, 120, 200, 0.22);
+  --margin-x: 84px;
+  color: var(--ink);
+  background:
+    /* red margin line, doubled like a school notebook */
+    linear-gradient(90deg,
+      transparent var(--margin-x),
+      rgba(214, 64, 64, 0.55) var(--margin-x) calc(var(--margin-x) + 2px),
+      transparent calc(var(--margin-x) + 2px) calc(var(--margin-x) + 5px),
+      rgba(214, 64, 64, 0.35) calc(var(--margin-x) + 5px) calc(var(--margin-x) + 6px),
+      transparent calc(var(--margin-x) + 6px)),
+    /* blank header band, then blue rules every 32px */
+    linear-gradient(var(--white) 0 96px, transparent 96px),
+    repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px),
+    /* a little paper grain and a soft shadow towards the edges */
+    radial-gradient(ellipse at 50% 40%, transparent 60%, rgba(120, 100, 70, 0.12)),
+    var(--white);
+  padding-left: calc(var(--margin-x) + 24px);
+}
+
+#hero .notebook-spiral {
+  width: 44px;
+  background: none;
+}
+
+#hero .spiral-ring {
+  width: 22px;
+  height: 22px;
+  border: none;
+  background: var(--black);
+  box-shadow: inset 2px 2px 3px rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+#hero .hero-doodle {
+  color: var(--ink);
+  opacity: 0.35;
+}
+
+#hero .hero-name { color: #2c7a3a; }
+#hero .hero-sub { color: #444; }
+#hero .hero-info-text { color: #333; font-size: 17px; }
+
+#hero .btn {
+  color: var(--white);
+  background: var(--ink);
+  white-space: nowrap;
+}
+
+#hero .scroll-hint { color: #666; }
+
+@media (max-width: 760px) {
+  #hero {
+    --margin-x: 46px;
+    padding-left: calc(var(--margin-x) + 14px);
+    padding-right: 18px;
+  }
+
+  #hero .notebook-spiral { width: 30px; }
+  #hero .spiral-ring { width: 14px; height: 14px; }
+}
