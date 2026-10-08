@@ -1,8 +1,10 @@
 import { portfolio } from '../data/portfolio';
+import { PencilScribble } from './doodles/Doodles';
 
 export default function About() {
   return (
     <>
+      <PencilScribble />
       <h2 className="entry-title">About Me</h2>
 
       {portfolio.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}

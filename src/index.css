@@ -164,6 +164,7 @@ body {
 .diary-main {
   flex: 1;
   width: 100%;
+  overflow-x: clip;
   padding: 40px 20px 8px;
 }
 
@@ -248,6 +249,7 @@ body {
 /* ---- SECTIONS ---- */
 /* one long page; a hand-drawn squiggle, exactly two rules tall, between sections */
 .diary-section {
+  position: relative;
   scroll-margin-top: 72px;
 }
 
@@ -270,15 +272,24 @@ body {
   overflow: hidden;
 }
 
-.diary-panel img {
+.panel-kid {
   position: absolute;
   right: 12%;
   bottom: 0;
   height: 94%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.panel-kid img {
+  display: block;
+  height: 100%;
   mix-blend-mode: multiply;
 }
 
-.diary-panel.is-flipped img {
+.diary-panel.is-flipped .panel-kid {
   right: auto;
   left: 12%;
 }
@@ -497,8 +508,8 @@ body {
   .entry-title { font-size: 36px; }
 
   .diary-panel { height: calc(var(--line) * 8); }
-  .diary-panel img { right: 4%; height: 88%; }
-  .diary-panel.is-flipped img { left: 4%; }
+  .panel-kid { right: 4%; height: 88%; }
+  .diary-panel.is-flipped .panel-kid { left: 4%; }
 
   .diary-sheet .panel-bubble {
     left: 4%;

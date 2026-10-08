@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Lightbulb } from './doodles/Doodles';
 
 const skills = [
   'Python', 'C/C++', 'Java', 'JavaScript', 'TypeScript',
@@ -41,6 +42,7 @@ export default function Skills() {
 
   return (
     <>
+      <Lightbulb />
       <h2 className="entry-title">Things I Know</h2>
 
       <p>Stuff I know, or at least know enough about to be dangerous:</p>

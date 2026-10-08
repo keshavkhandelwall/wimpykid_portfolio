@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import BookIntro from './components/book/BookIntro';
-import PortfolioPage, { sections } from './pages/PortfolioPage';
+import PortfolioPage from './pages/PortfolioPage';
+import { sections } from './pages/sections';
 
 function App() {
   return (

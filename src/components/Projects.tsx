@@ -1,8 +1,10 @@
 import { projects } from '../data/portfolio';
+import { BugHunt } from './doodles/Doodles';
 
 export default function Projects() {
   return (
     <>
+      <BugHunt />
       <h2 className="entry-title">Stuff I Built</h2>
 
       <p>Here&apos;s some stuff I actually built. And finished. Mostly.</p>

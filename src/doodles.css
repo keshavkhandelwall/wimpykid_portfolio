@@ -1,0 +1,373 @@
+/* ---- INK DOODLES ---- */
+
+/* strokes draw themselves in the first time a doodle scrolls into view */
+.ink-doodle .ink {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.1s ease-in-out;
+}
+
+.ink-doodle.is-drawn .ink { stroke-dashoffset: 0; }
+
+.paper-fill { fill: var(--paper); stroke: none; }
+
+/* doodles that sit in the right margin of a section, beside its heading;
+   their heights are whole rules so the text around them stays on the lines */
+.doodle-float {
+  float: right;
+  height: calc(var(--line) * 3);
+  margin: 0 0 0 16px;
+  color: var(--ink);
+}
+
+.doodle-btn {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.doodle-btn svg {
+  display: block;
+  height: 100%;
+}
+
+.doodle-note {
+  position: absolute;
+  top: -6px;
+  right: -14px;
+  font-family: 'Gochi Hand', cursive;
+  font-size: 17px;
+  color: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- the character in the comic panels ---- */
+.panel-kid img {
+  transform-origin: 50% 100%;
+  animation: kid-idle 3.2s ease-in-out infinite;
+}
+
+.panel-kid img.is-hopping {
+  animation: kid-hop 0.5s ease-out, kid-idle 3.2s ease-in-out 0.5s infinite;
+}
+
+.panel-kid:hover img { filter: drop-shadow(0 0 0 transparent); }
+
+@keyframes kid-idle {
+  0%, 100% { transform: rotate(-1.4deg); }
+  50% { transform: rotate(1.4deg); }
+}
+
+@keyframes kid-hop {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(-20px) rotate(-4deg); }
+  70% { transform: translateY(0) scaleY(0.96); }
+  100% { transform: translateY(0); }
+}
+
+.diary-sheet .panel-bubble {
+  transform-origin: 70% 100%;
+  animation: bubble-pop 0.28s ease-out;
+}
+
+@keyframes bubble-pop {
+  from { opacity: 0; transform: scale(0.85); }
+}
+
+/* ---- paper plane, looping over the top of the page ---- */
+.plane-sky {
+  position: absolute;
+  top: calc((var(--line) * 2 + 7px) * -1);
+  left: -64px;
+  right: -56px;
+  height: 140px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.plane-flight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  color: var(--ink-soft);
+  offset-path: path('M -60 100 C 120 10, 260 130, 420 60 S 700 10, 980 80');
+  offset-rotate: auto;
+  animation: plane-fly 12s linear 1.2s infinite both;
+}
+
+.paper-plane { display: block; width: 100%; }
+
+@keyframes plane-fly {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+
+/* ---- pencil, forever scribbling ---- */
+.pencil-scribble {
+  height: calc(var(--line) * 2);
+  overflow: visible;
+}
+
+.pencil-scribble .pencil {
+  transform: translate(8px, 48px);
+}
+
+.pencil-scribble.is-drawn .squiggle {
+  animation: squiggle 3.2s ease-in-out 1.2s infinite;
+}
+
+.pencil-scribble.is-drawn .pencil {
+  animation: pencil-move 3.2s ease-in-out 1.2s infinite;
+}
+
+@keyframes squiggle {
+  0% { stroke-dashoffset: 1; }
+  60%, 80% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -1; }
+}
+
+@keyframes pencil-move {
+  0% { transform: translate(8px, 48px) rotate(0deg); }
+  15% { transform: translate(22px, 42px) rotate(-6deg); }
+  30% { transform: translate(40px, 52px) rotate(4deg); }
+  45% { transform: translate(70px, 44px) rotate(-5deg); }
+  60%, 80% { transform: translate(104px, 48px) rotate(0deg); }
+  100% { transform: translate(8px, 48px) rotate(0deg); }
+}
+
+/* ---- idea bulb ---- */
+.bulb-glow {
+  fill: #ffd84d;
+  stroke: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.bulb-rays path {
+  stroke-width: 2.5;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.lightbulb.is-on .is-drawn .bulb-glow {
+  animation: bulb-flicker 0.9s ease-out 0.9s both;
+}
+
+.lightbulb.is-on .is-drawn .bulb-rays path {
+  animation: rays-pulse 2.2s ease-in-out 1.6s infinite both;
+}
+
+.lightbulb:hover svg { transform: rotate(-6deg); }
+.lightbulb svg { transition: transform 0.3s ease; }
+
+@keyframes bulb-flicker {
+  0% { opacity: 0; }
+  20% { opacity: 0.5; }
+  35% { opacity: 0.05; }
+  55% { opacity: 0.5; }
+  70% { opacity: 0.15; }
+  100% { opacity: 0.5; }
+}
+
+@keyframes rays-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+/* ---- chai ---- */
+.steam path {
+  stroke-width: 2;
+  opacity: 0;
+}
+
+.chai-cup .is-drawn .steam path {
+  animation: steam-rise 2.6s ease-in-out infinite;
+}
+
+.chai-cup .is-drawn .steam path:nth-child(2) { animation-delay: 0.8s; }
+.chai-cup .is-drawn .steam path:nth-child(3) { animation-delay: 1.6s; }
+
+@keyframes steam-rise {
+  0% { opacity: 0; transform: translateY(6px); }
+  40% { opacity: 0.7; }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+
+.chai-cup .cup {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.3s ease;
+}
+
+.chai-cup:hover .cup { transform: rotate(-5deg); }
+.chai-cup.is-sipping .cup { animation: sip 0.9s ease-in-out; }
+.chai-cup.is-sipping .doodle-note { animation: note-pop 1.1s ease-out; }
+
+@keyframes sip {
+  0%, 100% { transform: rotate(0); }
+  40%, 60% { transform: rotate(-16deg) translateY(-4px); }
+}
+
+@keyframes note-pop {
+  0% { opacity: 0; transform: translateY(6px) scale(0.8); }
+  25% { opacity: 1; transform: translateY(0) scale(1.1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+
+/* ---- envelope ---- */
+.envelope .letter {
+  transition: transform 0.45s ease;
+}
+
+.envelope .flap {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transition: transform 0.35s ease;
+}
+
+.envelope:hover .letter,
+.envelope.is-open .letter {
+  transform: translateY(-24px);
+  transition-delay: 0.15s;
+}
+
+.envelope:hover .flap,
+.envelope.is-open .flap {
+  transform: scaleY(-1);
+}
+
+/* ---- bug hunt in the projects ---- */
+.bug-hunt {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 250px;
+  height: calc(var(--line) * 4);
+  pointer-events: none;
+}
+
+.bug {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  cursor: crosshair;
+  pointer-events: auto;
+  offset-path: path('M 40 80 C 70 10, 160 10, 205 55 S 230 125, 150 112 S 10 120, 40 80 Z');
+  offset-rotate: auto;
+  animation: crawl 18s linear infinite;
+  animation-delay: calc(var(--i) * -6s);
+}
+
+.bug svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bug-legs {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: legs 0.22s steps(2) infinite;
+}
+
+@keyframes crawl {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+
+@keyframes legs {
+  from { transform: rotate(-7deg); }
+  to { transform: rotate(7deg); }
+}
+
+.bug.is-squashed {
+  animation-play-state: paused;
+  cursor: default;
+  pointer-events: none;
+}
+
+.bug.is-squashed svg { display: none; }
+
+/* a little ink blot where the bug was */
+.splat {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  border-radius: 46% 54% 40% 60%;
+  background:
+    radial-gradient(circle at 20% 25%, var(--ink) 0 3px, transparent 4px),
+    radial-gradient(circle at 85% 30%, var(--ink) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 85%, var(--ink) 0 3px, transparent 4px),
+    radial-gradient(circle at 50% 50%, var(--ink) 0 9px, transparent 10px);
+}
+
+.bug.is-squashed .splat {
+  animation: splat 2.6s ease-out forwards;
+}
+
+@keyframes splat {
+  0% { opacity: 0; transform: scale(0.3); }
+  10% { opacity: 0.9; transform: scale(1.15); }
+  20% { transform: scale(1); }
+  70% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+.diary-sheet .bug-count {
+  position: absolute;
+  right: 6px;
+  bottom: calc(var(--line) * -1);
+  margin: 0;
+  font-size: 16px;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+/* ---- phones ---- */
+@media (max-width: 760px) {
+  .doodle-float { height: calc(var(--line) * 2); margin-left: 10px; }
+  .pencil-scribble { height: var(--line); }
+  .plane-sky { left: -22px; right: -20px; top: calc((var(--line) + 7px) * -1); }
+  .bug-hunt {
+    width: 250px;
+    transform: scale(0.75);
+    transform-origin: top right;
+  }
+
+  .diary-sheet .bug-count {
+    top: 0;
+    bottom: auto;
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-doodle .ink { transition: none; stroke-dashoffset: 0; }
+  .plane-sky { display: none; }
+  .panel-kid img,
+  .panel-kid img.is-hopping,
+  .diary-sheet .panel-bubble,
+  .pencil-scribble.is-drawn .squiggle,
+  .pencil-scribble.is-drawn .pencil,
+  .bug-legs,
+  .chai-cup.is-sipping .cup {
+    animation: none;
+  }
+  .chai-cup .is-drawn .steam path { animation: none; opacity: 0.6; }
+  .bug { animation: none; offset-distance: calc(var(--i) * 33%); }
+  .lightbulb.is-on .is-drawn .bulb-glow { animation: none; opacity: 0.5; }
+  .lightbulb.is-on .is-drawn .bulb-rays path { animation: none; opacity: 1; }
+}
