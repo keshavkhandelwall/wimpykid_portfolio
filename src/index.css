@@ -29,12 +29,10 @@
   --accent: #2c7a3a;
   --sheet-shadow: rgba(70, 50, 20, 0.28);
   --bar-bg: rgba(233, 226, 213, 0.9);
-  --panel-paper: #fffdf8;
-  --panel-ink: #1f1f1f;
   color-scheme: light;
 }
 
-/* night mode: charcoal paper, chalky ink; the comic panels stay printed-white */
+/* night mode: charcoal paper, chalky ink */
 :root[data-theme='dark'] {
   --desk: #121214;
   --desk-edge: #060607;
@@ -46,8 +44,6 @@
   --accent: #74d17f;
   --sheet-shadow: rgba(0, 0, 0, 0.75);
   --bar-bg: rgba(18, 18, 20, 0.88);
-  --panel-paper: #f4f0e7;
-  --panel-ink: #1f1f1f;
   color-scheme: dark;
 }
 
@@ -265,10 +261,9 @@ body {
   position: relative;
   height: calc(var(--line) * 9);
   margin: -7px 0 calc(var(--line) + 7px);
-  border: 2.5px solid var(--panel-ink);
+  border: 2.5px solid var(--ink);
   border-radius: 18px;
-  background: var(--panel-paper);
-  color: var(--panel-ink);
+  color: var(--ink);
   overflow: hidden;
 }
 
@@ -294,6 +289,9 @@ body {
   max-width: 52%;
   margin: 8% 0 0;
   padding: 16px 22px;
+  border-color: var(--ink);
+  background: none;
+  color: var(--ink);
   font-size: 18px;
 }
 
@@ -305,7 +303,7 @@ body {
   width: 20px;
   height: 24px;
   border: none;
-  border-right: 2.5px solid #1d1d1d;
+  border-right: 2.5px solid var(--ink);
   background: none;
   transform: skewX(-30deg);
 }
@@ -314,7 +312,7 @@ body {
   right: auto;
   left: 16%;
   border-right: none;
-  border-left: 2.5px solid #1d1d1d;
+  border-left: 2.5px solid var(--ink);
   transform: skewX(30deg);
 }
 
@@ -322,6 +320,11 @@ body {
   flex: none;
   width: auto;
   height: 94%;
+}
+
+/* on dark paper his black ink lines need a faint chalky edge to stay visible */
+:root[data-theme='dark'] .diary-panel .keshav-figure {
+  filter: drop-shadow(0 0 1px rgba(236, 231, 220, 0.7)) drop-shadow(0 0 6px rgba(236, 231, 220, 0.15));
 }
 
 /* ---- PROJECTS ---- */
