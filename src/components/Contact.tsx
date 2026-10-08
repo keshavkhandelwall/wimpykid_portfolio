@@ -50,9 +50,9 @@ export default function Contact() {
       <Envelope />
       <h2 className="entry-title">Say Hello!</h2>
 
-      <p>Got a cool project? A question? Just want to chat? I don&apos;t bite. Mostly.</p>
+      <DiaryClip variant="margin" lines={6} zoom={1.3} src="/clips/paper-plane.mp4" label="Keshav folds a paper plane and flies off on it" />
 
-      <DiaryClip src="/clips/paper-plane.mp4" label="Keshav folds a paper plane and flies off on it" />
+      <p>Got a cool project? A question? Just want to chat? I don&apos;t bite. Mostly.</p>
 
       <ul className="contact-list">
         {links.map(({ label, value, href, icon }) => (

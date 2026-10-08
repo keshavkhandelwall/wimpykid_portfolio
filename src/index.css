@@ -404,18 +404,18 @@ body {
 .diary-clip-margin {
   float: right;
   clear: right;
-  width: calc(var(--line) * 6);
-  height: calc(var(--line) * 6);
+  width: calc(var(--line) * var(--clip-lines, 6));
+  height: calc(var(--line) * var(--clip-lines, 6));
   margin: 0 0 0 16px;
 }
 
-/* the doodle fills only the middle of these square clips, so zoom in a little */
-.diary-clip-margin canvas { transform: scale(1.45); }
+/* the doodle often fills only the middle of these square clips, so zoom in a little */
+.diary-clip-margin canvas { transform: scale(var(--clip-zoom, 1.45)); }
 
 @media (max-width: 760px) {
   .diary-clip-margin {
-    width: calc(var(--line) * 4);
-    height: calc(var(--line) * 4);
+    width: calc(var(--line) * min(var(--clip-lines, 6), 5));
+    height: calc(var(--line) * min(var(--clip-lines, 6), 5));
     margin-left: 10px;
   }
 }

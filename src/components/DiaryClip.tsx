@@ -5,6 +5,10 @@ interface DiaryClipProps {
   label: string;
   /** 'panel' sits full-width between paragraphs; 'margin' floats beside the text */
   variant?: 'panel' | 'margin';
+  /** margin clips: how many rules tall the clip is */
+  lines?: number;
+  /** margin clips: how far to zoom in, since the doodle often fills only the middle */
+  zoom?: number;
 }
 
 // longest side the clip is processed at; the clips are 1080px, which is far more than needed
@@ -99,7 +103,7 @@ function cutOut(img: ImageData) {
 
 // one of the Canva doodle clips, drawn without its white background: it plays once
 // when it scrolls into view, and clicking it plays it again
-export default function DiaryClip({ src, label, variant = 'panel' }: DiaryClipProps) {
+export default function DiaryClip({ src, label, variant = 'panel', lines = 6, zoom = 1.45 }: DiaryClipProps) {
   const video = useRef<HTMLVideoElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -164,7 +168,10 @@ export default function DiaryClip({ src, label, variant = 'panel' }: DiaryClipPr
   };
 
   return (
-    <figure className={`diary-clip diary-clip-${variant}`}>
+    <figure
+      className={`diary-clip diary-clip-${variant}`}
+      style={variant === 'margin' ? { ['--clip-lines' as string]: lines, ['--clip-zoom' as string]: zoom } : undefined}
+    >
       <button type="button" className="diary-clip-play" onClick={replay} aria-label={`Play again: ${label}`}>
         <canvas ref={canvas} role="img" aria-label={label} />
       </button>

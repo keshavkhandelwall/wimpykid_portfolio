@@ -10,9 +10,9 @@ export default function Hero() {
       <h1 className="entry-title">Hey, I&apos;m <span className="ink-accent">{portfolio.name}</span></h1>
       <p className="entry-sub">{portfolio.role}</p>
 
-      <p>{portfolio.intro}</p>
+      <DiaryClip variant="margin" lines={7} zoom={1.15} src="/clips/hello-wave.mp4" label="Keshav gets drawn onto the page and waves hello" />
 
-      <DiaryClip src="/clips/hello-wave.mp4" label="Keshav gets drawn onto the page and waves hello" />
+      <p>{portfolio.intro}</p>
 
       <p>{portfolio.diaryIntro}</p>
 
