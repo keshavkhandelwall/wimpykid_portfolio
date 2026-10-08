@@ -41,7 +41,7 @@ export default function Skills() {
 
   return (
     <>
-      <h1 className="entry-title">Things I Know</h1>
+      <h2 className="entry-title">Things I Know</h2>
 
       <p>Stuff I know, or at least know enough about to be dangerous:</p>
 

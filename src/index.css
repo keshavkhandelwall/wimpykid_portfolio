@@ -193,12 +193,6 @@ body {
 
 .diary-sheet p { margin: 0 0 var(--line); }
 
-.entry-day {
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 5px;
-}
-
 .entry-title {
   font-size: 46px;
   font-weight: 400;
@@ -251,12 +245,15 @@ body {
   column-gap: 40px;
 }
 
-.sheet-page-num {
-  position: absolute;
-  right: 28px;
-  bottom: 14px;
-  font-size: 18px;
-  color: var(--ink-soft);
+/* ---- SECTIONS ---- */
+/* one long page; a hand-drawn squiggle, exactly two rules tall, between sections */
+.diary-section {
+  scroll-margin-top: 72px;
+}
+
+.diary-section + .diary-section {
+  padding-top: calc(var(--line) * 2);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='20' viewBox='0 0 160 20'%3E%3Cpath d='M4 12 C 20 2, 30 18, 46 9 S 74 3, 90 11 S 120 18, 136 8 S 152 6, 156 10' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center 10px / 160px 20px no-repeat;
 }
 
 /* ---- COMIC PANELS ---- */
@@ -437,23 +434,6 @@ body {
 
 .contact-label { color: var(--ink-soft); }
 
-/* ---- TURNING THE PAGE ---- */
-.page-turn {
-  max-width: 780px;
-  margin: 36px auto 0;
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  font-size: 20px;
-}
-
-.page-turn a {
-  color: var(--ink-soft);
-  text-decoration: none;
-}
-
-.page-turn a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-
 .diary-footer {
   padding: 40px 20px 44px;
   text-align: center;
@@ -532,8 +512,6 @@ body {
   .checklist { grid-template-columns: 1fr; }
   .doodle-list { grid-template-columns: 1fr 1fr; }
 
-  .page-turn { font-size: 17px; }
-  .page-turn-contents { display: none; }
 }
 
 /* landing on the hero after opening the diary */

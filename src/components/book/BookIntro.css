@@ -697,16 +697,6 @@
   background-size: 100% 2px;
 }
 
-.contents-secret {
-  display: block;
-  color: var(--ink);
-  text-decoration: none;
-  opacity: 0;
-  transition: opacity 0.4s ease 1.5s;
-}
-
-.contents-secret:hover { text-decoration: underline; }
-.stage-contents .contents-secret { opacity: 0.75; }
 
 /* ---- OPENING: the cover swings open onto a loading page ---- */
 .book-floor-shadow,
@@ -832,8 +822,7 @@
 .intro-actions button:focus-visible,
 .intro-skip:focus-visible,
 .contents-list a:focus-visible,
-.back-series a:focus-visible,
-.contents-secret:focus-visible {
+.back-series a:focus-visible {
   outline: 2px dashed var(--green);
   outline-offset: 4px;
 }
@@ -861,8 +850,7 @@
 @media (prefers-reduced-motion: reduce) {
   .intro-book,
   .intro-leaf,
-  .contents-list li,
-  .contents-secret {
+  .contents-list li {
     transition: none !important;
     animation: none !important;
   }

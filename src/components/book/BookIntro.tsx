@@ -273,9 +273,6 @@ export default function BookIntro() {
               </li>
             ))}
           </ol>
-          <Link to="/about" className="contents-secret" tabIndex={stage === 'contents' ? 0 : -1}>
-            P.S. there are secret pages. keep out!
-          </Link>
           <span className="page-number">3</span>
         </div>
 

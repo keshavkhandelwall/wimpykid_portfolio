@@ -1,14 +1,14 @@
-import { Link, NavLink } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { portfolio } from '../data/portfolio';
 import { useTheme } from '../theme';
 
 const tabs = [
-  ['/hello', 'Hello'],
-  ['/about-me', 'About'],
-  ['/projects', 'Projects'],
-  ['/skills', 'Skills'],
-  ['/interests', 'Interests'],
-  ['/contact', 'Contact'],
+  ['hello', '/hello', 'Hello'],
+  ['about', '/about-me', 'About'],
+  ['projects', '/projects', 'Projects'],
+  ['skills', '/skills', 'Skills'],
+  ['interests', '/interests', 'Interests'],
+  ['contact', '/contact', 'Contact'],
 ] as const;
 
 function SunIcon() {
@@ -28,7 +28,7 @@ function MoonIcon() {
   );
 }
 
-export default function Navbar() {
+export default function Navbar({ active }: { active: string }) {
   const { theme, toggle } = useTheme();
   const isDark = theme === 'dark';
 
@@ -37,8 +37,12 @@ export default function Navbar() {
       <Link to="/" className="diary-bar-title">📓 {portfolio.siteTitle}</Link>
       <nav className="diary-tabs" aria-label="Chapters">
         <ul>
-          {tabs.map(([to, label]) => (
-            <li key={to}><NavLink to={to}>{label}</NavLink></li>
+          {tabs.map(([id, to, label]) => (
+            <li key={id}>
+              <Link to={to} className={id === active ? 'active' : undefined} aria-current={id === active ? 'location' : undefined}>
+                {label}
+              </Link>
+            </li>
           ))}
         </ul>
       </nav>

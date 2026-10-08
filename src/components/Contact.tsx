@@ -46,7 +46,7 @@ const links = [
 export default function Contact() {
   return (
     <>
-      <h1 className="entry-title">Say Hello!</h1>
+      <h2 className="entry-title">Say Hello!</h2>
 
       <p>Got a cool project? A question? Just want to chat? I don&apos;t bite. Mostly.</p>
 
