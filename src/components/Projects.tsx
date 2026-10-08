@@ -1,5 +1,6 @@
 import { projects } from '../data/portfolio';
 import { BugHunt } from './doodles/Doodles';
+import DiaryClip from './DiaryClip';
 
 export default function Projects() {
   return (
@@ -8,6 +9,8 @@ export default function Projects() {
       <h2 className="entry-title">Stuff I Built</h2>
 
       <p>Here&apos;s some stuff I actually built. And finished. Mostly.</p>
+
+      <DiaryClip variant="margin" zoom={1.1} src="/clips/head-scratch.mp4" label="Keshav scratches his head and grins" />
 
       <ol className="project-list">
         {projects.map((project, i) => (
