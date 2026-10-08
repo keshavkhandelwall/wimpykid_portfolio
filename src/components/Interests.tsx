@@ -36,7 +36,7 @@ export default function Interests() {
       <ChaiCup />
       <h2 className="entry-title">When I&apos;m Not Coding</h2>
 
-      <DiaryClip variant="margin" src="/clips/chilling.mp4" label="Keshav flops down for a rest" />
+      <DiaryClip variant="margin" zoom={1.1} src="/clips/chai-sip.mp4" label="Keshav sips a cup of chai" />
 
       <p>Believe it or not, I do stuff that isn&apos;t code. When I&apos;m not at my desk, you&apos;ll probably find me doing one of these:</p>
 
