@@ -46,39 +46,6 @@
   pointer-events: none;
 }
 
-/* ---- the character in the comic panels ---- */
-.panel-kid img {
-  transform-origin: 50% 100%;
-  animation: kid-idle 3.2s ease-in-out infinite;
-}
-
-.panel-kid img.is-hopping {
-  animation: kid-hop 0.5s ease-out, kid-idle 3.2s ease-in-out 0.5s infinite;
-}
-
-.panel-kid:hover img { filter: drop-shadow(0 0 0 transparent); }
-
-@keyframes kid-idle {
-  0%, 100% { transform: rotate(-1.4deg); }
-  50% { transform: rotate(1.4deg); }
-}
-
-@keyframes kid-hop {
-  0% { transform: translateY(0); }
-  35% { transform: translateY(-20px) rotate(-4deg); }
-  70% { transform: translateY(0) scaleY(0.96); }
-  100% { transform: translateY(0); }
-}
-
-.diary-sheet .panel-bubble {
-  transform-origin: 70% 100%;
-  animation: bubble-pop 0.28s ease-out;
-}
-
-@keyframes bubble-pop {
-  from { opacity: 0; transform: scale(0.85); }
-}
-
 /* ---- paper plane, looping over the top of the page ---- */
 .plane-sky {
   position: absolute;
@@ -357,9 +324,6 @@
 @media (prefers-reduced-motion: reduce) {
   .ink-doodle .ink { transition: none; stroke-dashoffset: 0; }
   .plane-sky { display: none; }
-  .panel-kid img,
-  .panel-kid img.is-hopping,
-  .diary-sheet .panel-bubble,
   .pencil-scribble.is-drawn .squiggle,
   .pencil-scribble.is-drawn .pencil,
   .bug-legs,

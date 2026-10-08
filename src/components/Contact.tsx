@@ -2,12 +2,6 @@ import { portfolio } from '../data/portfolio';
 import ComicPanel from './ComicPanel';
 import { Envelope } from './doodles/Doodles';
 
-const contactLines = [
-  'Write to me! I actually read my email.',
-  'Like, actually. Try me.',
-  'I reply faster than my code compiles.',
-];
-
 const links = [
   {
     label: 'Email',
@@ -58,7 +52,7 @@ export default function Contact() {
 
       <p>Got a cool project? A question? Just want to chat? I don&apos;t bite. Mostly.</p>
 
-      <ComicPanel lines={contactLines} flip />
+      <ComicPanel greeting="Write to me! I actually read my email." flip />
 
       <ul className="contact-list">
         {links.map(({ label, value, href, icon }) => (

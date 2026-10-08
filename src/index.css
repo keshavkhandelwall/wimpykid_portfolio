@@ -272,68 +272,56 @@ body {
   overflow: hidden;
 }
 
-.panel-kid {
+/* the animated doodle sits side by side with its speech bubble */
+.diary-panel .keshav-doodle {
   position: absolute;
-  right: 12%;
-  bottom: 0;
-  height: 94%;
-  padding: 0;
-  border: none;
-  background: none;
-  cursor: pointer;
+  inset: 0;
+  width: auto;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 12% 0 6%;
 }
 
-.panel-kid img {
-  display: block;
-  height: 100%;
-  mix-blend-mode: multiply;
+.diary-panel.is-flipped .keshav-doodle {
+  flex-direction: row-reverse;
+  padding: 0 6% 0 12%;
 }
 
-.diary-panel.is-flipped .panel-kid {
-  right: auto;
-  left: 12%;
-}
-
-.diary-sheet .panel-bubble {
-  position: absolute;
-  top: 10%;
-  left: 6%;
-  max-width: 48%;
-  margin: 0;
+.diary-sheet .keshav-bubble {
+  align-self: flex-start;
+  max-width: 52%;
+  margin: 8% 0 0;
   padding: 16px 22px;
-  border: 2px solid var(--panel-ink);
-  border-radius: 50%;
-  background: var(--panel-paper);
-  font-family: 'Gochi Hand', cursive;
   font-size: 18px;
-  line-height: 1.25;
-  text-align: center;
-  text-transform: uppercase;
 }
 
-.diary-panel.is-flipped .panel-bubble {
+/* a single ink stroke for the tail, pointing down at the doodle */
+.diary-panel .keshav-bubble::after {
   left: auto;
-  right: 6%;
-}
-
-/* the bubble's tail, pointing down at the doodle */
-.panel-bubble::after {
-  content: '';
-  position: absolute;
   right: 16%;
-  bottom: -20px;
+  bottom: -22px;
   width: 20px;
   height: 24px;
-  border-right: 2px solid var(--panel-ink);
+  border: none;
+  border-right: 2.5px solid #1d1d1d;
+  background: none;
   transform: skewX(-30deg);
 }
 
-.diary-panel.is-flipped .panel-bubble::after {
+.diary-panel.is-flipped .keshav-bubble::after {
   right: auto;
   left: 16%;
   border-right: none;
-  border-left: 2px solid var(--panel-ink);
+  border-left: 2.5px solid #1d1d1d;
   transform: skewX(30deg);
+}
+
+.diary-panel .keshav-figure {
+  flex: none;
+  width: auto;
+  height: 94%;
 }
 
 /* ---- PROJECTS ---- */
@@ -508,17 +496,15 @@ body {
   .entry-title { font-size: 36px; }
 
   .diary-panel { height: calc(var(--line) * 8); }
-  .panel-kid { right: 4%; height: 88%; }
-  .diary-panel.is-flipped .panel-kid { left: 4%; }
+  .diary-panel .keshav-doodle,
+  .diary-panel.is-flipped .keshav-doodle { padding: 0 4%; gap: 8px; }
+  .diary-panel .keshav-figure { height: 88%; }
 
-  .diary-sheet .panel-bubble {
-    left: 4%;
-    max-width: 58%;
+  .diary-sheet .keshav-bubble {
+    max-width: 60%;
     padding: 12px 14px;
     font-size: 14px;
   }
-
-  .diary-panel.is-flipped .panel-bubble { right: 4%; }
 
   .checklist { grid-template-columns: 1fr; }
   .doodle-list { grid-template-columns: 1fr 1fr; }

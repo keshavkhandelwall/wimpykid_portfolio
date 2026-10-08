@@ -3,14 +3,6 @@ import { portfolio } from '../data/portfolio';
 import ComicPanel from './ComicPanel';
 import { PaperPlane } from './doodles/Doodles';
 
-const heroLines = [
-  "Welcome to my diary. Don't touch anything!",
-  "Hey! I said DON'T touch anything!",
-  'Okay fine. Scroll down, I built stuff.',
-  'Seriously, stop poking me.',
-  "...you're still here? Go see my projects!",
-];
-
 export default function Hero() {
   return (
     <>
@@ -20,7 +12,7 @@ export default function Hero() {
 
       <p>{portfolio.intro}</p>
 
-      <ComicPanel lines={heroLines} />
+      <ComicPanel greeting="Welcome to my diary. Don't touch anything!" />
 
       <p>{portfolio.diaryIntro}</p>
 
