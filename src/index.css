@@ -394,6 +394,12 @@ body {
   filter: drop-shadow(0 0 1px rgba(236, 231, 220, 0.75)) drop-shadow(0 0 5px rgba(236, 231, 220, 0.15));
 }
 
+/* between paragraphs, frameless, nine rules tall so the text after it stays on the lines */
+.diary-clip-panel {
+  height: calc(var(--line) * 9);
+  margin: 0 0 var(--line);
+}
+
 /* beside the text, a whole number of rules tall so the lines stay aligned */
 .diary-clip-margin {
   float: right;

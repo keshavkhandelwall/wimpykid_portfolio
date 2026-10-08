@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 interface DiaryClipProps {
   src: string;
   label: string;
-  /** 'panel' sits full-width in a comic frame; 'margin' floats beside the text */
+  /** 'panel' sits full-width between paragraphs; 'margin' floats beside the text */
   variant?: 'panel' | 'margin';
 }
 
@@ -164,7 +164,7 @@ export default function DiaryClip({ src, label, variant = 'panel' }: DiaryClipPr
   };
 
   return (
-    <figure className={`diary-clip diary-clip-${variant}${variant === 'panel' ? ' diary-panel' : ''}`}>
+    <figure className={`diary-clip diary-clip-${variant}`}>
       <button type="button" className="diary-clip-play" onClick={replay} aria-label={`Play again: ${label}`}>
         <canvas ref={canvas} role="img" aria-label={label} />
       </button>
