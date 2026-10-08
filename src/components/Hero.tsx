@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { portfolio } from '../data/portfolio';
 import ComicPanel from './ComicPanel';
+import KeshavHop from './KeshavHop';
 import { PaperPlane } from './doodles/Doodles';
 
 export default function Hero() {
@@ -13,6 +14,8 @@ export default function Hero() {
       <p>{portfolio.intro}</p>
 
       <ComicPanel greeting="Welcome to my diary. Don't touch anything!" />
+
+      <KeshavHop caption="Deadlines? I just jump over them." word="deadline" />
 
       <p>{portfolio.diaryIntro}</p>
 
