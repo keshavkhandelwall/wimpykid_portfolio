@@ -34,7 +34,7 @@ export default function Navbar({ active }: { active: string }) {
 
   return (
     <header className="diary-bar">
-      <Link to="/" className="diary-bar-title">📓 {portfolio.siteTitle}</Link>
+      <Link to="/" className="diary-bar-title">{portfolio.siteTitle}</Link>
       <nav className="diary-tabs" aria-label="Chapters">
         <ul>
           {tabs.map(([id, to, label]) => (

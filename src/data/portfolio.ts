@@ -1,6 +1,6 @@
 export const portfolio = {
   name: 'Keshav',
-  siteTitle: "Keshav's Diary",
+  siteTitle: "Keshav's Portfolio",
   role: 'Protagonist · Engineer · Learner',
   email: 'keshavsun@gmail.com',
   location: 'Jaipur, India',
