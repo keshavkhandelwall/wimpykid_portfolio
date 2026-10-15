@@ -32,3 +32,9 @@ export const projects = [
   { num: '02', title: 'AccessRide', description: 'Travelling made easy for disabled people', tags: ['Python', 'Django', 'PostgreSQL'] },
   { num: '03', title: 'FleetPulse', description: 'A real-time vehicle telemetry dashboard — live speed, fuel, engine diagnostics, and location feeds turned into maintenance alerts and driver behavior scores.', tags: ['React', 'Node.js', 'WebSocket'] },
 ] as const;
+
+// the mixtape in the corner of the diary: a Spotify embed, so no audio files are bundled
+export const music = {
+  label: 'The Neighbourhood',
+  spotifyEmbed: 'https://open.spotify.com/embed/artist/77SW9BnxLY8rJ0RciFqkHh',
+} as const;

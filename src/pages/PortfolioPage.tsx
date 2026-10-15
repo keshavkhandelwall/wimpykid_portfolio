@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import MusicPlayer from '../components/MusicPlayer';
 import '../doodles.css';
 import { sections } from './sections';
 
@@ -52,6 +53,7 @@ export default function PortfolioPage() {
         </div>
       </main>
       <Footer />
+      <MusicPlayer />
     </div>
   );
 }
