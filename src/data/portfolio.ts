@@ -27,11 +27,30 @@ export const portfolio = {
   ],
 } as const;
 
-export const projects = [
+export interface Project {
+  num: string;
+  title: string;
+  description: string;
+  tags: string[];
+  /** a demo video; when there is one, the project's name opens a card with it */
+  video?: string;
+  /** the live site */
+  url?: string;
+}
+
+export const projects: Project[] = [
   { num: '01', title: 'Sledgd', description: 'Cricket commune build for the fans , of the fans and by the fans ', tags: ['React', 'Node.js', 'MongoDB', "Rest API's"] },
   { num: '02', title: 'AccessRide', description: 'Travelling made easy for disabled people', tags: ['Python', 'Django', 'PostgreSQL'] },
   { num: '03', title: 'FleetPulse', description: 'A real-time vehicle telemetry dashboard — live speed, fuel, engine diagnostics, and location feeds turned into maintenance alerts and driver behavior scores.', tags: ['React', 'Node.js', 'WebSocket'] },
-] as const;
+  {
+    num: '04',
+    title: 'Momus',
+    description: 'Textbooks show every OS algorithm with one friendly example. Momus hunts down the inputs that make page-replacement policies like LRU fail, shows how badly each one can do, and catches the famous case where more memory means more page faults.',
+    tags: ['Operating Systems', 'Algorithms', 'Visualization'],
+    video: '/projects/momus-pitch.mp4',
+    url: 'https://keshavkhandelwall.github.io/momus/',
+  },
+];
 
 // the mixtape in the corner of the diary: a Spotify embed, so no audio files are bundled
 export const music = {

@@ -1,7 +1,12 @@
+import { useState } from 'react';
 import { projects } from '../data/portfolio';
+import type { Project } from '../data/portfolio';
 import { BugHunt } from './doodles/Doodles';
+import ProjectCard from './ProjectCard';
 
 export default function Projects() {
+  const [open, setOpen] = useState<Project | null>(null);
+
   return (
     <>
       <BugHunt />
@@ -14,7 +19,14 @@ export default function Projects() {
           <li key={project.num}>
             <h3 className="project-title">
               <span className="project-num" aria-hidden="true">{i + 1}</span>
-              {project.title}
+              {project.video || project.url ? (
+                <button type="button" className="project-open" onClick={() => setOpen(project)}>
+                  {project.title}
+                  <span className="project-open-hint">▶ watch</span>
+                </button>
+              ) : (
+                project.title
+              )}
             </h3>
             <p>{project.description}</p>
             <p className="project-tags">
@@ -23,6 +35,8 @@ export default function Projects() {
           </li>
         ))}
       </ol>
+
+      {open && <ProjectCard project={open} onClose={() => setOpen(null)} />}
     </>
   );
 }

@@ -457,6 +457,145 @@ body {
   color: var(--accent);
 }
 
+/* a project name that opens its card */
+.project-open {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.project-open:hover { color: var(--accent); }
+
+.project-open-hint {
+  font-size: 16px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* ---- PROJECT CARD: a page taped in over the diary ---- */
+.project-card {
+  width: min(760px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  overflow: visible;
+  color: var(--ink);
+}
+
+.project-card::backdrop {
+  background: rgba(10, 10, 10, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.project-card[open] { animation: card-in 0.3s cubic-bezier(0.34, 1.4, 0.64, 1); }
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(18px) rotate(-1.5deg) scale(0.96); }
+}
+
+.project-card-page {
+  position: relative;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: calc(var(--line) + 7px) 36px var(--line);
+  background:
+    repeating-linear-gradient(transparent 0 calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px) var(--line)),
+    var(--paper);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--hairline), 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  font-size: 20px;
+  line-height: var(--line);
+  rotate: -0.6deg;
+}
+
+/* two strips of tape holding the page down */
+.project-card::before,
+.project-card::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -10px;
+  width: 90px;
+  height: 22px;
+  background: rgba(225, 220, 200, 0.7);
+}
+
+.project-card::before { left: 10%; rotate: -4deg; }
+.project-card::after { right: 10%; rotate: 3deg; }
+
+.project-card-title {
+  margin: 0 0 var(--line);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: calc(var(--line) * 2);
+}
+
+.project-card-page p { margin: 0 0 var(--line); }
+
+.project-card-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0 0 var(--line);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #000;
+}
+
+.project-card-page .project-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin: 0;
+}
+
+.project-card-actions .project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 14px;
+  color: var(--accent);
+  font-size: 17px;
+}
+
+.project-card-close {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  padding: 2px 8px;
+  border: none;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.project-card-close:hover { color: var(--ink); }
+
+@media (max-width: 760px) {
+  .project-card-page { padding: calc(var(--line) + 7px) 18px var(--line); font-size: 18px; }
+  .project-card-title { font-size: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card[open] { animation: none; }
+}
+
 /* ---- SKILLS CHECKLIST ---- */
 .checklist {
   list-style: none;
