@@ -6,8 +6,9 @@ interface ProjectCardProps {
   onClose: () => void;
 }
 
-// a page taped into the diary over everything else, with the project's demo video
-// and a link to the live site. Uses a native <dialog>, so Esc and focus just work.
+// a page taped into the diary over everything else: what the project is, its domain
+// and stack, an optional demo video, and a link to the live site.
+// Uses a native <dialog>, so Esc and focus just work.
 export default function ProjectCard({ project, onClose }: ProjectCardProps) {
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -32,6 +33,13 @@ export default function ProjectCard({ project, onClose }: ProjectCardProps) {
         </button>
         <h3 id="project-card-title" className="project-card-title">{project.title}</h3>
         <p>{project.description}</p>
+        {project.domain && <p><span className="project-card-label">Domain:</span> {project.domain}</p>}
+        <p>
+          <span className="project-card-label">Stack:</span>{' '}
+          <span className="project-tags">
+            {project.tags.map((tag) => <span key={tag}>#{tag}</span>)}
+          </span>
+        </p>
 
         {project.video && (
           // only mounted while the card is open, so the page never downloads it otherwise
@@ -40,13 +48,10 @@ export default function ProjectCard({ project, onClose }: ProjectCardProps) {
 
         <p className="project-card-actions">
           {project.url && (
-            <a href={project.url} target="_blank" rel="noopener noreferrer" className="ink-link">
-              Visit the site ↗
+            <a href={project.url} target="_blank" rel="noopener noreferrer" className="project-card-visit">
+              Visit {project.title} ↗
             </a>
           )}
-          <span className="project-tags">
-            {project.tags.map((tag) => <span key={tag}>#{tag}</span>)}
-          </span>
         </p>
       </div>
     </dialog>

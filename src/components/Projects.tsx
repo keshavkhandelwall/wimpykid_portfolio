@@ -22,13 +22,14 @@ export default function Projects() {
               {project.video || project.url ? (
                 <button type="button" className="project-open" onClick={() => setOpen(project)}>
                   {project.title}
-                  <span className="project-open-hint">▶ watch</span>
+                  <span className="project-open-hint">{project.video ? '▶ watch' : 'open ↗'}</span>
                 </button>
               ) : (
                 project.title
               )}
             </h3>
             <p>{project.description}</p>
+            {project.domain && <p className="project-domain">Domain: {project.domain}</p>}
             <p className="project-tags">
               {project.tags.map((tag) => <span key={tag}>#{tag}</span>)}
             </p>

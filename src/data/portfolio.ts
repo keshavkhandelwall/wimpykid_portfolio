@@ -32,9 +32,11 @@ export interface Project {
   title: string;
   description: string;
   tags: string[];
-  /** a demo video; when there is one, the project's name opens a card with it */
+  /** the field it belongs to, e.g. Operating Systems */
+  domain?: string;
+  /** a demo video shown in the project's card */
   video?: string;
-  /** the live site */
+  /** the live site; when there is one, the project's name opens a card linking to it */
   url?: string;
 }
 
@@ -45,10 +47,10 @@ export const projects: Project[] = [
   {
     num: '04',
     title: 'Momus',
-    description: 'Textbooks show every OS algorithm with one friendly example. Momus hunts down the inputs that make page-replacement policies like LRU fail, shows how badly each one can do, and catches the famous case where more memory means more page faults.',
-    tags: ['Operating Systems', 'Algorithms', 'Visualization'],
-    video: '/projects/momus-pitch.mp4',
-    url: 'https://keshavkhandelwall.github.io/momus/',
+    description: "An evolutionary adversarial framework that hunts for the workloads that make classic OS algorithms behave as badly as possible: CPU scheduling, page replacement, disk scheduling and memory allocation, each scored against a provably optimal policy. On its own it rediscovers textbook traps like the convoy effect and Belady's anomaly.",
+    domain: 'Operating Systems · Evolutionary Algorithms',
+    tags: ['Python', 'NumPy', 'SciPy', 'Matplotlib', 'pytest'],
+    url: 'https://keshavkhandelwall.github.io/Momus/',
   },
 ];
 

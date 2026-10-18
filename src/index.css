@@ -426,6 +426,7 @@ body {
 }
 
 .project-list li { margin-bottom: var(--line); }
+.diary-sheet .project-domain { color: var(--ink-soft); }
 .diary-sheet .project-list p { margin: 0; }
 
 .project-title {
@@ -564,12 +565,31 @@ body {
   margin: 0;
 }
 
-.project-card-actions .project-tags {
-  display: flex;
+.project-card-page .project-tags {
+  display: inline-flex;
   flex-wrap: wrap;
   column-gap: 14px;
   color: var(--accent);
-  font-size: 17px;
+}
+
+.project-card-label { color: var(--ink-soft); }
+
+/* the big hand-drawn button out to the live site */
+.project-card-visit {
+  display: inline-block;
+  padding: 2px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  color: var(--ink);
+  font-size: 22px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, rotate 0.2s;
+}
+
+.project-card-visit:hover {
+  background: var(--ink);
+  color: var(--paper);
+  rotate: -1.5deg;
 }
 
 .project-card-close {
