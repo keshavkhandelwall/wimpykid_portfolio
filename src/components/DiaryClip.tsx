@@ -137,11 +137,25 @@ export default function DiaryClip({ src, label, variant = 'panel', lines = 6, zo
     v.addEventListener('seeked', draw);
     v.addEventListener('loadeddata', draw);
 
-    let observer: IntersectionObserver | undefined;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // nothing is downloaded until the clip is about to scroll into view
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
       // show the finished drawing instead of playing it
       v.addEventListener('loadedmetadata', () => { v.currentTime = Math.max(0, v.duration - 0.05); }, { once: true });
-    } else {
+    }
+    let fetched = false;
+    const near = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !fetched) {
+        fetched = true;
+        v.preload = 'auto';
+        v.load();
+        near.disconnect();
+      }
+    }, { rootMargin: '400px 0px' });
+    near.observe(c);
+
+    let observer: IntersectionObserver | undefined;
+    if (!reduced) {
       observer = new IntersectionObserver(([entry]) => {
         if (entry.isIntersecting) {
           v.play().catch(() => {});
@@ -152,6 +166,7 @@ export default function DiaryClip({ src, label, variant = 'panel', lines = 6, zo
     }
 
     return () => {
+      near.disconnect();
       observer?.disconnect();
       cancelAnimationFrame(frame);
       v.removeEventListener('play', onPlay);
@@ -175,7 +190,7 @@ export default function DiaryClip({ src, label, variant = 'panel', lines = 6, zo
       <button type="button" className="diary-clip-play" onClick={replay} aria-label={`Play again: ${label}`}>
         <canvas ref={canvas} role="img" aria-label={label} />
       </button>
-      <video ref={video} src={src} muted playsInline preload="auto" aria-hidden="true" tabIndex={-1} />
+      <video ref={video} src={src} muted playsInline preload="none" aria-hidden="true" tabIndex={-1} />
     </figure>
   );
 }
