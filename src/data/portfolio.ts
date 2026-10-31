@@ -43,7 +43,14 @@ export interface Project {
 export const projects: Project[] = [
   { num: '01', title: 'Sledgd', description: 'Cricket commune build for the fans , of the fans and by the fans ', tags: ['React', 'Node.js', 'MongoDB', "Rest API's"] },
   { num: '02', title: 'AccessRide', description: 'Travelling made easy for disabled people', tags: ['Python', 'Django', 'PostgreSQL'] },
-  { num: '03', title: 'FleetPulse', description: 'A real-time vehicle telemetry dashboard — live speed, fuel, engine diagnostics, and location feeds turned into maintenance alerts and driver behavior scores.', tags: ['React', 'Node.js', 'WebSocket'] },
+  {
+    num: '03',
+    title: 'InfraDriftGuard',
+    description: 'Watches for drift between the infrastructure declared in Terraform and what is actually running on AWS. An explainable Random Forest rates each change from Low to Critical, maps it to the CIS controls it breaks, and sends alerts. It can also undo the most dangerous changes automatically, all running serverless inside the free tier.',
+    domain: 'Cloud Security · Explainable ML',
+    tags: ['Python', 'AWS Lambda', 'Terraform', 'scikit-learn', 'SHAP', 'Streamlit'],
+    url: 'https://github.com/Somasundar-Badami/Cloud-Architecture-Project',
+  },
   {
     num: '04',
     title: 'Momus',
