@@ -14,9 +14,9 @@ A playful, notebook-and-doodle styled portfolio starter built with React, TypeSc
    npm run dev
    ```
 
-3. Update [`src/data/portfolio.ts`](src/data/portfolio.ts): your name, intro, contact links, quick facts, and projects all live there.
-4. Replace the images in `public/` with your portrait, photos, badges, and `resume.pdf`. Keep the filenames, or update the matching paths in the components.
-5. Personalize the diary page in [`src/pages/AboutPage.tsx`](src/pages/AboutPage.tsx), then deploy anywhere that supports a Vite app.
+3. Update [`src/data/portfolio.ts`](src/data/portfolio.ts): your name, intro, contact links, quick facts, projects, and music all live there. A social link left empty is hidden from the Contact section.
+4. Replace the files in `public/` with your own cartoon portrait (`keshav-ink.png`), postcard badge, doodle clips, and `resume.pdf`. Keep the filenames, or update the matching paths in the components.
+5. Personalize the book in [`src/components/book/BookIntro.tsx`](src/components/book/BookIntro.tsx), then deploy anywhere that supports a Vite app. The host must serve `index.html` for unknown paths; `public/_redirects` does this on Netlify-style hosts.
 
 ## Useful commands
 
@@ -34,8 +34,10 @@ npm run preview  # preview the production build
 | `src/data/portfolio.ts` | Identity, bio, social links, facts, projects |
 | `src/components/Skills.tsx` | Skills and proficiency |
 | `src/components/Interests.tsx` | Interests and personality |
-| `src/pages/AboutPage.tsx` | Longer diary story, photos, and hidden-page details |
-| `public/` | Resume, portrait, photos, badges, and icons |
+| `src/data/chapters.ts` | Chapter names, paths, page numbers, and order (used by the book, tabs, and routes) |
+| `src/pages/sections.ts` | Which component each chapter shows |
+| `src/components/book/BookIntro.tsx` | The 3D book: cover, blurb, and acknowledgements |
+| `public/` | Resume, cartoon portrait, postcard, doodle clips, and favicon |
 
 ## Repository description
 

@@ -212,7 +212,7 @@ export default function BookIntro() {
           <span className="binding-tape" aria-hidden="true" />
           <div className="back-panel">
             <img src="/keshav-ink.png" alt="" />
-            <span className="back-sign">BUGS FIXED<br />5¢</span>
+            <span className="back-sign">BUGS FIXED<br />50</span>
           </div>
           <div className="back-blurb">
             {blurb.map((p) => <p key={p}>{p}</p>)}

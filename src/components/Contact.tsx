@@ -55,7 +55,7 @@ export default function Contact() {
       <p>Got a cool project? A question? Just want to chat? I don&apos;t bite. Mostly.</p>
 
       <ul className="contact-list">
-        {links.map(({ label, value, href, icon }) => (
+        {links.filter(({ href }) => href).map(({ label, value, href, icon }) => (
           <li key={label}>
             <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               {icon}

@@ -1,15 +1,7 @@
 import { Link } from 'react-router-dom';
+import { chapters } from '../data/chapters';
 import { portfolio } from '../data/portfolio';
 import { useTheme } from '../theme';
-
-const tabs = [
-  ['hello', '/hello', 'Hello'],
-  ['about', '/about-me', 'About'],
-  ['projects', '/projects', 'Projects'],
-  ['skills', '/skills', 'Skills'],
-  ['interests', '/interests', 'Interests'],
-  ['contact', '/contact', 'Contact'],
-] as const;
 
 function SunIcon() {
   return (
@@ -37,9 +29,9 @@ export default function Navbar({ active }: { active: string }) {
       <Link to="/" className="diary-bar-title">{portfolio.siteTitle}</Link>
       <nav className="diary-tabs" aria-label="Chapters">
         <ul>
-          {tabs.map(([id, to, label]) => (
+          {chapters.map(({ id, path, label }) => (
             <li key={id}>
-              <Link to={to} className={id === active ? 'active' : undefined} aria-current={id === active ? 'location' : undefined}>
+              <Link to={path} className={id === active ? 'active' : undefined} aria-current={id === active ? 'location' : undefined}>
                 {label}
               </Link>
             </li>

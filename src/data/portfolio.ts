@@ -7,8 +7,9 @@ export const portfolio = {
   resumeUrl: '/resume.pdf',
   social: {
     github: 'https://github.com/keshavkhandelwall',
-    linkedin: 'https://linkedin.com',
-    x: 'https://twitter.com',
+    linkedin: 'https://www.linkedin.com/in/keshav-khandelwal-a48b47265/',
+    // add your profile link here and it shows up in Contact
+    x: '',
   },
   intro: "I'm currently orchestrating experiences, building software, and playing around with code. A developer with passion for thoughtful design to create delightful products that scale.",
   diaryIntro: 'Welcome to my diaryesque portfolio! Explore my projects, skills, and the story of how I turn caffeine and bugs into functioning applications.',
@@ -42,7 +43,6 @@ export interface Project {
 
 export const projects: Project[] = [
   { num: '01', title: 'Sledgd', description: 'Cricket commune build for the fans , of the fans and by the fans ', tags: ['React', 'Node.js', 'MongoDB', "Rest API's"] },
-  { num: '02', title: 'AccessRide', description: 'Travelling made easy for disabled people', tags: ['Python', 'Django', 'PostgreSQL'] },
   {
     num: '03',
     title: 'InfraDriftGuard',
